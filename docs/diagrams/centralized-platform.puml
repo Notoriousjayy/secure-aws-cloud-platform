@@ -1,0 +1,27 @@
+@startuml
+actor "Platform consumer" as User
+rectangle "GitHub trust boundary" {
+  component "Environment specification" as Spec
+  component "Offline factory" as Factory
+  component "Terraform root" as Root
+  component "Sandbox blueprint" as Blueprint
+  component "Network module" as Net
+  component "Private bucket module" as S3
+  component "Credential-free CI" as CI
+}
+cloud "AWS account (future authorized deployment)" {
+  database "Isolated S3 state key" as State
+  component "Private VPC" as VPC
+  component "Private S3 bucket" as Bucket
+}
+User --> Spec
+Spec --> Factory
+Factory --> Root
+Root --> Blueprint
+Blueprint --> Net
+Blueprint --> S3
+CI --> Root : validate
+Root ..> State : authorized future plan/apply
+Net ..> VPC
+S3 ..> Bucket
+@enduml

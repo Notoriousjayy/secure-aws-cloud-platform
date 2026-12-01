@@ -1,0 +1,53 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10.0, < 2.0.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "~> 6.0"
+      }
+    },
+    "backend": {
+      "s3": {
+        "key": "aws/000000000000/us-east-1/example-sandbox-a/sandbox/terraform.tfstate",
+        "encrypt": true,
+        "use_lockfile": true
+      }
+    }
+  },
+  "provider": {
+    "aws": {
+      "region": "us-east-1",
+      "allowed_account_ids": [
+        "000000000000"
+      ]
+    }
+  },
+  "module": {
+    "sandbox": {
+      "source": "../../../../blueprints/aws/sandbox",
+      "name": "example-sandbox-a",
+      "vpc_cidr": "10.40.0.0/16",
+      "private_subnets": {
+        "us-east-1a": "10.40.0.0/24",
+        "us-east-1b": "10.40.1.0/24"
+      },
+      "tags": {
+        "Owner": "platform",
+        "Environment": "sandbox",
+        "CostCenter": "engineering",
+        "ManagedBy": "Terraform"
+      }
+    }
+  },
+  "output": {
+    "vpc_id": {
+      "value": "${module.sandbox.vpc_id}",
+      "description": "VPC ID."
+    },
+    "bucket_id": {
+      "value": "${module.sandbox.bucket_id}",
+      "description": "Private bucket ID."
+    }
+  }
+}

@@ -1,23 +1,6 @@
-# Terraform state backend bootstrap (not implemented)
+# State bootstrap — initial implementation, not deployed
+The root creates a versioned, private, TLS-only S3 bucket and rotating KMS key protected from Terraform destruction. Supply approved account_id, region and bucket_name as local nonsecret variables. Do not apply without authorization. Initial local state must be held encrypted in an approved administrative location. Review KMS key policy, bucket and lock access, CloudTrail data events, retention and backup before use. Default KMS key policy is not an environment isolation control.
 
-Create state storage **outside** the environment roots, under an authorized bootstrap identity.
+Use an independently administered state scope for bootstrap. After review, configure an S3 backend and migrate using terraform init -migrate-state; keep an encrypted backup and verify state lineage, serial and access. Never migrate an existing state without an approved recovery plan.
 
-Required controls: S3 Block Public Access, bucket-owner-enforced ownership, versioning, encryption with reviewed KMS policy, limited per-environment object and lock permissions, audit logging and a restore exercise. Use dedicated production authorization and state scopes. Protect the bootstrap itself from accidental destruction.
-
-After provisioning, configure an S3 backend for each environment with an explicitly reviewed bucket, key and region. For supported Terraform versions, use native `use_lockfile = true`. Do **not** commit secrets or raw state. `sensitive = true` does not guarantee the exclusion of values from state.
-
-Example **only** (do not copy without replacing identifiers and reviewing access):
-
-```hcl
-terraform {
-  backend "s3" {
-    bucket       = "YOUR-EXISTING-STATE-BUCKET"
-    key          = "platform/dev/terraform.tfstate"
-    region       = "us-east-2"
-    encrypt      = true
-    use_lockfile = true
-  }
-}
-```
-
-No state backend resources are created by this repository yet.
+For each generated root provide bucket, region, kms_key_id and allowed_account_ids for the backend using an approved local backend configuration. The generated root sets a unique key and native use_lockfile. Separate deployment roles must have only prefix-scoped s3:GetObject/PutObject and lock-object Get/Put/Delete; restrict ListBucket by prefix; scope KMS access appropriately. Review state backend account separately from the workload provider account. See https://developer.hashicorp.com/terraform/language/backend/s3. State bucket data-event auditing, IAM policies and recovery exercises are not yet implemented.
