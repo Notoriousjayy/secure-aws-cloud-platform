@@ -1,0 +1,65 @@
+{
+  "terraform": {
+    "required_version": ">= 1.10.0, < 2.0.0",
+    "required_providers": {
+      "aws": {
+        "source": "hashicorp/aws",
+        "version": "~> 6.0"
+      }
+    }
+  },
+  "variable": {
+    "name": {
+      "type": "string",
+      "description": "Environment name."
+    },
+    "vpc_cidr": {
+      "type": "string",
+      "description": "VPC IPv4 CIDR."
+    },
+    "private_subnets": {
+      "type": "map(string)",
+      "description": "AZ to isolated subnet CIDR."
+    },
+    "tags": {
+      "type": "map(string)",
+      "description": "Required environment tags."
+    }
+  },
+  "module": {
+    "network": {
+      "source": "../../../modules/network",
+      "name": "${var.name}",
+      "vpc_cidr": "${var.vpc_cidr}",
+      "private_subnets": "${var.private_subnets}",
+      "tags": "${var.tags}"
+    },
+    "storage": {
+      "source": "../../../modules/data-protection/private-bucket",
+      "name": "${var.name}",
+      "tags": "${var.tags}"
+    }
+  },
+  "output": {
+    "vpc_id": {
+      "value": "${module.network.vpc_id}",
+      "description": "VPC ID."
+    },
+    "private_subnet_ids": {
+      "value": "${module.network.private_subnet_ids}",
+      "description": "Private subnet IDs."
+    },
+    "bucket_id": {
+      "value": "${module.storage.bucket_id}",
+      "description": "Private S3 bucket ID."
+    },
+    "public_block_enabled": {
+      "value": "${module.storage.public_block_enabled}",
+      "description": "Public access blocked."
+    },
+    "versioning_enabled": {
+      "value": "${module.storage.versioning_enabled}",
+      "description": "Object versioning enabled."
+    }
+  }
+}

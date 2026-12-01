@@ -1,0 +1,2 @@
+# Private object storage
+Creates one S3 bucket with ownership enforcement, all public access blocks, versioning, SSE-S3, and a TLS-only bucket policy. No public access or force deletion. SSE-S3 is the baseline; workloads needing customer-managed KMS require a separately reviewed extension. No replication or backup guarantee. See the sandbox blueprint for an executable example. Provider and input/output contracts are in main.tf.json.

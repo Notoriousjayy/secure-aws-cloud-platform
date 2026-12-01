@@ -2,7 +2,7 @@
 
 A security-first, reusable AWS cloud environment foundation built with Terraform.
 
-> **Status:** Initial engineering scaffold. This repository is not yet production-ready and does not deploy infrastructure automatically.
+> **Status:** Initial centralized environment-factory implementation (sandbox vertical slice). This repository is not yet production-ready and does not deploy infrastructure automatically.
 
 ## Goals
 
@@ -54,3 +54,7 @@ This project implements the companion design principles in *Reusable Secure AWS 
 ## Engineering backlog and architecture acceptance
 
 The six-gate [Taiga-to-Terraform traceability matrix](docs/BACKLOG_TRACEABILITY.md), [machine-readable mapping](docs/backlog-traceability.json), and [gate test plan](tests/GATE_ACCEPTANCE_PLAN.md) specify proposed work across 42 stories and 210 planned tasks. The canonical rich backlog is owned by the private `taiga-automation` repository; this mapping does not deploy infrastructure and does not assert any gate passed. The source architecture and printable assessments belong to `latex-docs`.
+
+## Centralized provisioning vertical slice
+
+See [architecture](docs/architecture/centralized-platform.md), [factory usage](factory/README.md), [sandbox blueprint](blueprints/aws/sandbox/README.md), [state bootstrap](bootstrap/terraform-state/README.md), and [release assessment](docs/centralized-platform-release.md). Two illustrative environment specifications share the same blueprint. No live deployment workflows are enabled. Existing dev root remains validation-only.

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CloudEnvironment v1alpha1 (sandbox only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "api_version",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "api_version": {
+      "const": "platform/v1alpha1"
+    },
+    "kind": {
+      "const": "CloudEnvironment"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "owner",
+        "environment",
+        "cost_center"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{2,40}$"
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        },
+        "environment": {
+          "const": "sandbox"
+        },
+        "cost_center": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "account_id",
+        "region",
+        "blueprint",
+        "blueprint_version",
+        "networking"
+      ],
+      "properties": {
+        "provider": {
+          "const": "aws"
+        },
+        "account_id": {
+          "type": "string",
+          "pattern": "^[0-9]{12}$"
+        },
+        "region": {
+          "enum": [
+            "us-east-1",
+            "us-east-2"
+          ]
+        },
+        "blueprint": {
+          "const": "sandbox"
+        },
+        "blueprint_version": {
+          "const": "0.1.0"
+        },
+        "networking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vpc_cidr",
+            "availability_zone_count"
+          ],
+          "properties": {
+            "vpc_cidr": {
+              "type": "string"
+            },
+            "availability_zone_count": {
+              "enum": [
+                2,
+                3
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

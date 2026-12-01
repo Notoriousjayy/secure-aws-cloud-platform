@@ -1,0 +1,21 @@
+{
+  "api_version": "platform/v1alpha1",
+  "kind": "CloudEnvironment",
+  "metadata": {
+    "name": "example-sandbox-b",
+    "owner": "platform",
+    "environment": "sandbox",
+    "cost_center": "engineering"
+  },
+  "spec": {
+    "provider": "aws",
+    "account_id": "000000000001",
+    "region": "us-east-1",
+    "blueprint": "sandbox",
+    "blueprint_version": "0.1.0",
+    "networking": {
+      "vpc_cidr": "10.41.0.0/16",
+      "availability_zone_count": 2
+    }
+  }
+}
